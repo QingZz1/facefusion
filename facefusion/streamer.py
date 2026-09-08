@@ -45,6 +45,8 @@ def multi_process_capture(camera_capture : cv2.VideoCapture, camera_fps : Fps) -
 
 
 def process_stream_frame(target_vision_frame : VisionFrame) -> VisionFrame:
+	if target_vision_frame is None:
+		return target_vision_frame
 	source_vision_frames = read_static_images(state_manager.get_item('source_paths'))
 	source_audio_frame = create_empty_audio_frame()
 	source_voice_frame = create_empty_audio_frame()
